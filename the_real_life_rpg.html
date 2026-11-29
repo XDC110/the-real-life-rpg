@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>THE REAL LIFE RPG</title>
+<style>
+:root{--bg:#0b1020;--panel:#141c31;--panel2:#1b2740;--line:#2b3855;--txt:#edf2ff;--muted:#9eacc7;--blue:#7aa7ff;--green:#55d6a0;--gold:#f5c86a;--red:#ff8585}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at top,#182744 0,#0b1020 48%);color:var(--txt);font:15px/1.5 system-ui,-apple-system,Segoe UI,sans-serif}
+.wrap{max-width:1120px;margin:auto;padding:24px 16px 60px}.top{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+h1{font-size:clamp(25px,5vw,38px);letter-spacing:1.5px;margin:0}.sub{color:var(--muted);margin:4px 0 0}.pill{border:1px solid #356d5c;color:var(--green);padding:6px 11px;border-radius:30px;font-size:12px}
+.grid{display:grid;grid-template-columns:repeat(12,1fr);gap:14px;margin-top:18px}.card{background:linear-gradient(145deg,var(--panel),#11192b);border:1px solid var(--line);border-radius:16px;padding:17px;min-width:0}.span-12{grid-column:span 12}.span-8{grid-column:span 8}.span-6{grid-column:span 6}.span-4{grid-column:span 4}
+@media(max-width:760px){.span-8,.span-6,.span-4{grid-column:span 12}}
+h2{font-size:17px;margin:0 0 13px}h3{font-size:15px;margin:0 0 5px}.muted{color:var(--muted)}.small{font-size:12px;color:var(--muted)}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.stat{background:var(--panel2);border-radius:12px;padding:12px}.num{font-size:25px;font-weight:750}.bar{height:9px;background:#293650;border-radius:20px;overflow:hidden;margin:8px 0}.bar>i{display:block;height:100%;background:linear-gradient(90deg,#638cff,#55d6a0);width:0%}
+.row{display:flex;justify-content:space-between;gap:12px;align-items:center}.task{padding:12px 0;border-top:1px solid var(--line)}.task:first-of-type{border-top:0}.task label{display:flex;gap:10px;align-items:flex-start;cursor:pointer}.task input{margin-top:5px;accent-color:#55d6a0;width:17px;height:17px}.reward{color:var(--gold);font-size:12px;margin:3px 0 0 27px}
+.tag{font-size:11px;border-radius:20px;padding:3px 8px;background:#263653;color:#bcd0ff;white-space:nowrap}.btn{border:0;border-radius:10px;padding:9px 12px;background:var(--blue);color:#091326;font-weight:700;cursor:pointer}.btn:disabled{opacity:.35;cursor:not-allowed}.btn.secondary{background:#293854;color:var(--txt);border:1px solid #3b4c6d}.btn.gold{background:var(--gold)}.btn.danger{background:#4a2732;color:#ffd6d6}
+.attr{display:grid;grid-template-columns:1fr auto auto;gap:8px;align-items:center;padding:9px 0;border-bottom:1px solid var(--line)}.attr:last-child{border:0}.shopitem,.achievement{padding:11px 0;border-top:1px solid var(--line)}.shopitem:first-of-type,.achievement:first-of-type{border-top:0}
+select{background:#202d46;color:var(--txt);border:1px solid #405171;border-radius:9px;padding:8px}
+.notice{padding:11px;border:1px solid #3d527a;background:#17243d;border-radius:11px;color:#c8d8ff;margin-top:12px}
+footer{color:var(--muted);font-size:12px;text-align:center;margin-top:22px}
+</style>
+</head>
+<body><div class="wrap">
+<header class="top"><div><h1>THE REAL LIFE RPG</h1><p class="sub">Hệ thống phát triển bản thân · Phiên bản 1.0</p></div><span class="pill">● SYSTEM ONLINE</span></header>
+<div class="grid">
+<section class="card span-8">
+ <div class="row"><div><div class="small">NHÂN VẬT</div><h2 id="rank">Tân thủ · Level 1</h2></div><span class="tag" id="date"></span></div>
+ <div class="stats">
+  <div class="stat"><div class="small">EXP</div><div class="num" id="xp">0</div><div class="small" id="xpnext">0 / 100 đến cấp tiếp</div></div>
+  <div class="stat"><div class="small">GOLD</div><div class="num" id="gold">0</div><div class="small">Đơn vị tiền thưởng ảo</div></div>
+  <div class="stat"><div class="small">ĐIỂM AP</div><div class="num" id="ap">0</div><div class="small">Dùng nâng thuộc tính</div></div>
+ </div>
+ <div class="bar"><i id="xpbar"></i></div>
+ <div class="small" id="levelhint">Hoàn thành nhiệm vụ để tích lũy kinh nghiệm.</div>
+</section>
+<section class="card span-4">
+ <h2>Hồ sơ hệ thống</h2>
+ <div class="row"><span class="muted">Ngày hoạt động</span><b id="days">1</b></div>
+ <div class="row"><span class="muted">Nhiệm vụ hoàn thành</span><b id="completed">0</b></div>
+ <div class="row"><span class="muted">Chuỗi ngày</span><b id="streak">0</b></div>
+ <div class="notice small">Tiến độ được lưu tự động trên thiết bị/trình duyệt này. Hãy dùng cùng trình duyệt để tiếp tục.</div>
+</section>
+<section class="card span-6">
+ <div class="row"><h2>Nhiệm vụ hằng ngày · Ngày 1</h2><span class="tag">CỐ ĐỊNH</span></div>
+ <div id="daily"></div>
+</section>
+<section class="card span-6">
+ <div class="row"><h2>Nhiệm vụ ngẫu nhiên</h2><span class="tag">1 nhiệm vụ / ngày</span></div>
+ <div id="random"></div>
+ <p class="small">Nhiệm vụ được chọn một lần mỗi ngày và giữ nguyên đến hết ngày.</p>
+</section>
+<section class="card span-6">
+ <h2>Bảng thuộc tính</h2><p class="small">Mỗi cấp nhận 3 AP. Mỗi điểm AP tăng 1 điểm thuộc tính.</p>
+ <div id="attributes"></div>
+</section>
+<section class="card span-6">
+ <h2>Cửa hàng phần thưởng</h2><p class="small">Dùng Gold đổi phần thưởng ngoài đời thực sau khi đã tích lũy.</p>
+ <div id="shop"></div>
+</section>
+<section class="card span-6">
+ <h2>Thành tựu</h2><div id="achievements"></div>
+</section>
+<section class="card span-6">
+ <h2>Nhật ký hoạt động</h2><div id="log" class="small">Chưa có hoạt động.</div>
+ <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:12px"><button class="btn secondary" onclick="exportSave()">Xuất dữ liệu</button><button class="btn secondary" onclick="document.getElementById('importFile').click()">Nhập dữ liệu</button><input id="importFile" type="file" accept="application/json" hidden onchange="importSave(event)"><button class="btn danger" onclick="resetSave()">Đặt lại toàn bộ</button></div>
+</section>
+</div>
+<footer>RPG là công cụ tạo động lực, không phải thước đo giá trị cá nhân. Nghỉ ngơi khi cần; không tập luyện hoặc làm việc quá sức.</footer>
+</div>
+<script>
+const KEY='real-life-rpg-v1';
+const attrs=['Thể chất','Trí tuệ','Ngoại ngữ','Kỹ năng nghề nghiệp','Kỷ luật cá nhân','Tài chính'];
+const dailyTasks=[
+ {id:'walk',name:'Vận động nhẹ 20 phút',desc:'Đi bộ, đi bộ tại chỗ hoặc vận động phù hợp thể lực.',xp:20,gold:10,attr:0},
+ {id:'learn',name:'Học tập tập trung 25 phút',desc:'Chọn một chủ đề đang học và ghi lại 3 điều đã hiểu.',xp:20,gold:10,attr:1},
+ {id:'language',name:'Luyện ngoại ngữ 15 phút',desc:'Ôn từ vựng và tự đặt ít nhất 3 câu.',xp:20,gold:10,attr:2},
+ {id:'skill',name:'Thực hành kỹ năng nghề nghiệp 20 phút',desc:'Làm một bài thực hành nhỏ và lưu kết quả.',xp:20,gold:10,attr:3},
+ {id:'discipline',name:'Hoàn thành một việc đã trì hoãn',desc:'Chọn một việc nhỏ, tập trung làm đến khi xong.',xp:20,gold:10,attr:4},
+ {id:'finance',name:'Ghi chép chi tiêu hôm nay',desc:'Ghi lại khoản thu, chi hoặc rà soát ngân sách.',xp:20,gold:10,attr:5}
+];
+const randomPool=[
+ {name:'Thử thách trí nhớ',desc:'Đọc một đoạn ngắn, đóng tài liệu và ghi lại 5 ý chính.',xp:25,gold:15,attr:1,diff:'Dễ'},
+ {name:'Thử thách vận động',desc:'Thực hiện 2 vòng: 8 squat ghế, 8 chống đẩy tường và 30 giây đi bộ tại chỗ.',xp:25,gold:15,attr:0,diff:'Dễ'},
+ {name:'Thử thách ngoại ngữ',desc:'Nghe một đoạn ngoại ngữ ngắn và ghi lại 5 từ/cụm từ nhận ra.',xp:30,gold:18,attr:2,diff:'Vừa'},
+ {name:'Thử thách nghề nghiệp',desc:'Hoàn thành một bài tập Excel nhỏ và lưu tệp kết quả.',xp:35,gold:20,attr:3,diff:'Vừa'},
+ {name:'Thử thách kỷ luật',desc:'Dành 20 phút làm một việc quan trọng không chuyển sang ứng dụng giải trí.',xp:30,gold:18,attr:4,diff:'Vừa'},
+ {name:'Thử thách tài chính',desc:'Phân loại các khoản chi gần đây thành cần thiết và tùy ý.',xp:30,gold:18,attr:5,diff:'Vừa'}
+];
+const shopItems=[{id:'break',name:'30 phút giải trí có chủ đích',cost:30},{id:'movie',name:'Một bộ phim / buổi xem phim',cost:70},{id:'treat',name:'Món ăn hoặc đồ uống yêu thích',cost:100},{id:'outing',name:'Một buổi đi chơi',cost:220},{id:'gift',name:'Quỹ tự thưởng / món đồ nhỏ',cost:500}];
+function today(){let d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')}
+function fresh(){return {level:1,xp:0,gold:0,ap:0,attrs:[10,10,10,10,10,10],completed:0,days:1,streak:0,lastActive:'',day:today(),dailyDone:[],randomDone:false,randomIndex:Math.floor(Math.random()*randomPool.length),claimed:{},log:[],unlocked:[]}}
+let s;try{s=JSON.parse(localStorage.getItem(KEY))||fresh()}catch(e){s=fresh()}
+function save(){localStorage.setItem(KEY,JSON.stringify(s))}
+function escapeHtml(x){return String(x).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function checkDay(){let t=today();if(s.day!==t){let yesterday=new Date();yesterday.setDate(yesterday.getDate()-1);let y=yesterday.getFullYear()+'-'+String(yesterday.getMonth()+1).padStart(2,'0')+'-'+String(yesterday.getDate()).padStart(2,'0');if(s.lastActive===y)s.streak++;else s.streak=0;s.days++;s.day=t;s.dailyDone=[];s.randomDone=false;s.randomIndex=Math.floor(Math.random()*randomPool.length);s.log.unshift('Ngày mới: '+t);save()}}
+function addReward(task,key){if(s.claimed[key])return;s.claimed[key]=true;s.xp+=task.xp;s.gold+=task.gold;s.completed++;s.attrs[task.attr]+=1;s.log.unshift('Hoàn thành: '+task.name+' · +'+task.xp+' EXP · +'+task.gold+' Gold');levelUp();achievements();save();render()}
+function levelUp(){while(s.xp>=s.level*100){s.xp-=s.level*100;s.level++;s.ap+=3;s.gold+=25;s.log.unshift('THĂNG CẤP! Level '+s.level+' · +3 AP · +25 Gold')}}
+function achievements(){let a=[['first',s.completed>=1,'Bước chân đầu tiên','Hoàn thành nhiệm vụ đầu tiên'],['ten',s.completed>=10,'Người kiên trì','Hoàn thành 10 nhiệm vụ'],['level5',s.level>=5,'Vượt giới hạn','Đạt Level 5'],['streak3',s.streak>=3,'Giữ lửa','Duy trì chuỗi 3 ngày'],['gold100',s.gold>=100,'Tích lũy đầu tiên','Sở hữu 100 Gold']];a.forEach(x=>{if(x[1]&&!s.unlocked.includes(x[0])){s.unlocked.push(x[0]);s.log.unshift('Mở khóa thành tựu: '+x[2])}})}
+function render(){checkDay();document.getElementById('date').textContent=s.day;document.getElementById('rank').textContent=rank(s.level)+' · Level '+s.level;document.getElementById('xp').textContent=s.xp;document.getElementById('gold').textContent=s.gold;document.getElementById('ap').textContent=s.ap;let need=s.level*100;document.getElementById('xpnext').textContent=s.xp+' / '+need+' EXP đến cấp tiếp';document.getElementById('xpbar').style.width=(s.xp/need*100)+'%';document.getElementById('levelhint').textContent='Còn '+(need-s.xp)+' EXP để lên Level '+(s.level+1);document.getElementById('days').textContent=s.days;document.getElementById('completed').textContent=s.completed;document.getElementById('streak').textContent=s.streak;
+document.getElementById('daily').innerHTML=dailyTasks.map((t,i)=>`<div class="task"><label><input type="checkbox" ${s.dailyDone.includes(t.id)?'checked':''} ${s.dailyDone.includes(t.id)?'disabled':''} onchange="completeDaily('${t.id}')"><span><b>${t.name}</b><br><span class="small">${t.desc}</span></span></label><div class="reward">+${t.xp} EXP · +${t.gold} Gold · +1 ${attrs[t.attr]}</div></div>`).join('');
+let r=randomPool[s.randomIndex];document.getElementById('random').innerHTML=`<div class="task"><div class="row"><b>${r.name}</b><span class="tag">${r.diff}</span></div><p class="muted">${r.desc}</p><div class="reward">+${r.xp} EXP · +${r.gold} Gold · +1 ${attrs[r.attr]}</div><button class="btn ${s.randomDone?'secondary':''}" ${s.randomDone?'disabled':''} onclick="completeRandom()">${s.randomDone?'ĐÃ HOÀN THÀNH':'XÁC NHẬN HOÀN THÀNH'}</button></div>`;
+document.getElementById('attributes').innerHTML=attrs.map((a,i)=>`<div class="attr"><span>${a}</span><b>${s.attrs[i]}</b><button class="btn secondary" ${s.ap<1?'disabled':''} onclick="spendAP(${i})">+1 AP</button></div>`).join('')+`<p class="small">AP còn lại: ${s.ap}</p>`;
+document.getElementById('shop').innerHTML=shopItems.map(x=>`<div class="shopitem row"><div><b>${x.name}</b><div class="small">${x.cost} Gold</div></div><button class="btn gold" ${s.gold<x.cost?'disabled':''} onclick="buy('${x.id}')">Đổi</button></div>`).join('');
+let ach=[['first','Bước chân đầu tiên','Hoàn thành nhiệm vụ đầu tiên'],['ten','Người kiên trì','Hoàn thành 10 nhiệm vụ'],['level5','Vượt giới hạn','Đạt Level 5'],['streak3','Giữ lửa','Duy trì chuỗi 3 ngày'],['gold100','Tích lũy đầu tiên','Sở hữu 100 Gold']];document.getElementById('achievements').innerHTML=ach.map(a=>`<div class="achievement"><b>${s.unlocked.includes(a[0])?'🏅':'🔒'} ${a[1]}</b><div class="small">${a[2]}</div></div>`).join('');
+document.getElementById('log').innerHTML=s.log.length?s.log.slice(0,8).map(x=>'• '+escapeHtml(x)).join('<br>'):'Chưa có hoạt động.'}
+function rank(l){if(l<=5)return'Tân thủ';if(l<=10)return'Người rèn luyện';if(l<=20)return'Người tiến hóa';if(l<=30)return'Cao thủ';if(l<=50)return'Bậc thầy';return'Huyền thoại'}
+function completeDaily(id){let t=dailyTasks.find(x=>x.id===id);if(!t||s.dailyDone.includes(id))return;s.dailyDone.push(id);s.lastActive=today();addReward(t,'daily-'+s.day+'-'+id)}
+function completeRandom(){if(s.randomDone)return;let t=randomPool[s.randomIndex];s.randomDone=true;s.lastActive=today();addReward(t,'random-'+s.day)}
+function spendAP(i){if(s.ap<1)return;s.ap--;s.attrs[i]++;s.log.unshift('Nâng '+attrs[i]+' lên '+s.attrs[i]);save();render()}
+function buy(id){let x=shopItems.find(y=>y.id===id);if(!x||s.gold<x.cost)return;if(!confirm('Đổi '+x.cost+' Gold lấy: '+x.name+'? Hãy thực hiện phần thưởng ngoài đời sau khi đổi.'))return;s.gold-=x.cost;s.log.unshift('Đã đổi: '+x.name+' (-'+x.cost+' Gold)');save();render()}
+function exportSave(){let blob=new Blob([JSON.stringify(s,null,2)],{type:'application/json'}),a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='real-life-rpg-save.json';a.click();URL.revokeObjectURL(a.href)}
+function importSave(e){let f=e.target.files[0];if(!f)return;let r=new FileReader();r.onload=()=>{try{let d=JSON.parse(r.result);if(!Array.isArray(d.attrs)||typeof d.level!=='number')throw Error();s=d;save();render();alert('Đã nhập dữ liệu tiến độ.')}catch(err){alert('Tệp dữ liệu không hợp lệ.')}};r.readAsText(f)}
+function resetSave(){if(!confirm('Xóa toàn bộ tiến độ trên trình duyệt này? Hãy xuất dữ liệu trước nếu muốn sao lưu.'))return;s=fresh();save();render()}
+render();
+</script></body></html>
